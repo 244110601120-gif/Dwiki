@@ -1,0 +1,1016 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Desa Karangsari</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+<style>
+:root{
+--primary:#0d6efd;
+--secondary:#198754;
+--dark:#0f172a;
+--light:#f8fafc;
+--bg-light: radial-gradient(at 0% 0%, rgba(241, 245, 249, 1) 0, transparent 50%), radial-gradient(at 50% 0%, rgba(239, 246, 255, 0.7) 0, transparent 50%), #f8fafc;
+--bg-dark: radial-gradient(at 0% 0%, rgba(30, 41, 59, 1) 0, transparent 50%), radial-gradient(at 50% 0%, rgba(17, 24, 39, 0.8) 0, transparent 50%), #0f172a;
+--card-light: #ffffff;
+--card-dark: #1e293b;
+--white:#ffffff;
+--shadow:0 10px 25px -5px rgba(0,0,0,.03), 0 8px 10px -6px rgba(0,0,0,.03);
+--shadow-hover:0 20px 25px -5px rgba(13, 110, 253, 0.08);
+--cubic:cubic-bezier(0.25, 1, 0.5, 1);
+}
+*{
+margin:0;
+padding:0;
+box-sizing:border-box;
+font-family:'Poppins',sans-serif;
+}
+html{
+scroll-behavior:smooth;
+}
+body{
+background: var(--bg-light);
+color:#334155;
+overflow-x:hidden;
+transition: background 0.4s var(--cubic), color 0.4s var(--cubic);
+}
+body.dark{
+background: var(--bg-dark);
+color:#cbd5e1;
+}
+body.dark .card,
+body.dark .service-card,
+body.dark .news-card,
+body.dark .project-card,
+body.dark .gallery-card,
+body.dark .stat-box {
+background: var(--card-dark);
+color:#e2e8f0;
+box-shadow: 0 10px 25px -5px rgba(0,0,0,.3);
+}
+.container{
+width:90%;
+max-width:1300px;
+margin:auto;
+}
+header{
+position:fixed;
+top:0;
+left:0;
+width:100%;
+background:rgba(255,255,255,.75);
+backdrop-filter:blur(20px);
+-webkit-backdrop-filter:blur(20px);
+z-index:1000;
+box-shadow:0 1px 2px 0 rgba(0, 0, 0, 0.05);
+transition: background 0.3s var(--cubic);
+}
+body.dark header{
+background:rgba(15, 23, 42, 0.75);
+border-bottom: 1px solid rgba(255,255,255,0.05);
+}
+.navbar{
+display:flex;
+justify-content:space-between;
+align-items:center;
+padding:18px 0;
+}
+.logo{
+display:flex;
+align-items:center;
+gap:10px;
+font-size:24px;
+font-weight:800;
+color:var(--primary);
+text-decoration: none;
+}
+.logo i{
+font-size:28px;
+}
+.nav-links{
+display:flex;
+gap:25px;
+align-items: center;
+}
+.nav-links a{
+text-decoration:none;
+color:#475569;
+font-weight:600;
+font-size: 15px;
+transition:.3s var(--cubic);
+position: relative;
+}
+body.dark .nav-links a{
+color:#94a3b8;
+}
+.nav-links a::after {
+content: '';
+position: absolute;
+width: 0;
+height: 2px;
+bottom: -4px;
+left: 0;
+background-color: var(--primary);
+transition: width 0.3s var(--cubic);
+}
+.nav-links a:hover::after {
+width: 100%;
+}
+.nav-links a:hover, body.dark .nav-links a:hover{
+color:var(--primary);
+}
+
+/* FITUR BARU: HAMBURGER MENU */
+.menu-toggle {
+display: none;
+flex-direction: column;
+gap: 5px;
+cursor: pointer;
+background: none;
+border: none;
+z-index: 1001;
+}
+.menu-toggle span {
+width: 28px;
+height: 3px;
+background-color: #475569;
+border-radius: 2px;
+transition: 0.3s var(--cubic);
+}
+body.dark .menu-toggle span {
+background-color: #cbd5e1;
+}
+.menu-toggle.open span:nth-child(1) {
+transform: rotate(45deg) translate(5px, 6px);
+}
+.menu-toggle.open span:nth-child(2) {
+opacity: 0;
+}
+.menu-toggle.open span:nth-child(3) {
+transform: rotate(-45deg) translate(5px, -6px);
+}
+
+.hero{
+height:100vh;
+background: linear-gradient(rgba(15, 23, 42, 0.6), rgba(15, 23, 42, 0.6)), url('images//balai desa ks.jpeg');
+background-size:cover;
+background-position:center;
+display:flex;
+align-items:center;
+justify-content:center;
+text-align:center;
+color:white;
+}
+@keyframes aestheticFadeUp {
+from { opacity: 0; transform: translateY(30px); filter: blur(4px); }
+to { opacity: 1; transform: translateY(0); filter: blur(0); }
+}
+.hero-content h1{
+font-size:60px;
+font-weight:800;
+margin-bottom:20px;
+letter-spacing: -1px;
+opacity: 0;
+animation: aestheticFadeUp 1.2s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+}
+.hero-content p{
+font-size:20px;
+margin-bottom:35px;
+color: #e2e8f0;
+opacity: 0;
+animation: aestheticFadeUp 1.2s cubic-bezier(0.22, 1, 0.36, 1) 0.3s forwards;
+}
+.hero-buttons {
+opacity: 0;
+animation: aestheticFadeUp 1.2s cubic-bezier(0.22, 1, 0.36, 1) 0.6s forwards;
+}
+.btn{
+display:inline-block;
+padding:14px 32px;
+background:var(--primary);
+color:white;
+text-decoration:none;
+border-radius:12px;
+font-weight:600;
+font-size: 15px;
+transition:.4s var(--cubic);
+position: relative;
+overflow: hidden;
+z-index: 1;
+border: none;
+cursor: pointer;
+}
+.btn::before {
+content: '';
+position: absolute;
+top: 0;
+left: 0;
+width: 100%;
+height: 100%;
+background: linear-gradient(120deg, transparent, rgba(255,255,255,0.15), transparent);
+transform: translateX(-100%);
+transition: 0.6s;
+z-index: -1;
+}
+.btn:hover::before {
+transform: translateX(100%);
+}
+.btn:hover{
+transform:translateY(-3px);
+box-shadow: 0 10px 25px rgba(13, 110, 253, 0.3);
+}
+.btn-secondary {
+background: rgba(255, 255, 255, 0.15);
+backdrop-filter: blur(10px);
+-webkit-backdrop-filter: blur(10px);
+border: 1px solid rgba(255, 255, 255, 0.2);
+}
+.btn-secondary:hover {
+background: rgba(255, 255, 255, 0.25);
+box-shadow: 0 10px 25px rgba(255, 255, 255, 0.1);
+}
+.hero-buttons{
+display:flex;
+justify-content:center;
+gap:20px;
+flex-wrap:wrap;
+}
+.section-title{
+text-align:center;
+font-size:36px;
+font-weight:800;
+margin-bottom:60px;
+position:relative;
+letter-spacing: -0.5px;
+}
+.section-title::after{
+content:'';
+position:absolute;
+width:40px;
+height:4px;
+background:var(--primary);
+left:50%;
+transform:translateX(-50%);
+bottom:-15px;
+border-radius:20px;
+transition: width 0.4s var(--cubic);
+}
+.section-title:hover::after{
+width: 80px;
+}
+.stats{
+padding:100px 0;
+}
+.stats-grid{
+display:grid;
+grid-template-columns:repeat(auto-fit,minmax(220px,1fr));
+gap:25px;
+}
+.stat-box{
+background: var(--card-light);
+padding:40px 30px;
+border-radius:24px;
+text-align:center;
+box-shadow:var(--shadow);
+transition: transform 0.4s var(--cubic), box-shadow 0.4s var(--cubic);
+border: 1px solid rgba(0,0,0,0.02);
+}
+body.dark .stat-box {
+border: 1px solid rgba(255,255,255,0.02);
+}
+.stat-box:hover{
+transform: translateY(-6px);
+box-shadow: var(--shadow-hover);
+}
+.stat-box h2{
+font-size:46px;
+font-weight: 800;
+color:var(--primary);
+}
+.stat-box p{
+margin-top:8px;
+font-weight:600;
+color: #64748b;
+}
+body.dark .stat-box p {
+color: #94a3b8;
+}
+.card{
+background: var(--card-light);
+border-radius:24px;
+padding:35px;
+box-shadow:var(--shadow);
+transition: transform 0.4s var(--cubic), box-shadow 0.4s var(--cubic);
+border: 1px solid rgba(0,0,0,0.02);
+}
+body.dark .card {
+border: 1px solid rgba(255,255,255,0.02);
+}
+.card:hover{
+transform: translateY(-5px);
+box-shadow: 0 20px 30px rgba(0,0,0,.04);
+}
+body.dark .card:hover {
+box-shadow: 0 20px 30px rgba(0,0,0,.2);
+}
+@keyframes pulse {
+0% { transform: scale(1); box-shadow: 0 0 0 0 rgba(37, 211, 102, 0.5); }
+70% { transform: scale(1.05); box-shadow: 0 0 0 20px rgba(37, 211, 102, 0); }
+100% { transform: scale(1); box-shadow: 0 0 0 0 rgba(37, 211, 102, 0); }
+}
+.reveal {
+opacity: 0;
+transform: translateY(30px);
+transition: opacity 0.8s var(--cubic), transform 0.8s var(--cubic);
+}
+.reveal.active {
+opacity: 1;
+transform: translateY(0);
+}
+#newsModal {
+transition: opacity 0.4s var(--cubic);
+}
+#newsModal .modal-inner {
+transform: translateY(30px) scale(0.95);
+transition: transform 0.4s var(--cubic);
+}
+#newsModal.show .modal-inner {
+transform: translateY(0) scale(1);
+}
+@media(max-width:992px){
+.menu-toggle {
+display: flex;
+}
+.nav-links {
+position: fixed;
+top: 0;
+right: -100%;
+width: 280px;
+height: 100vh;
+background: rgba(255, 255, 255, 0.98);
+backdrop-filter: blur(15px);
+-webkit-backdrop-filter: blur(15px);
+flex-direction: column;
+justify-content: center;
+gap: 30px;
+box-shadow: -10px 0 30px rgba(0,0,0,0.05);
+transition: right 0.4s var(--cubic);
+z-index: 1000;
+}
+body.dark .nav-links {
+background: rgba(15, 23, 42, 0.98);
+}
+.nav-links.open {
+right: 0;
+}
+}
+@media(max-width:768px){
+.hero-content h1{
+font-size:38px;
+}
+.hero-content p{
+font-size: 16px;
+}
+.section-title {
+font-size: 28px;
+}
+}
+</style>
+</head>
+<body>
+<header>
+<div class="container">
+<div class="navbar">
+<a href="#" class="logo">
+<i class="fas fa-landmark"></i>
+<span>DESA KARANGSARI</span>
+</a>
+<!-- FITUR BARU: TOMBOL MOBIL TOGGLE -->
+<button class="menu-toggle" id="mobileMenuBtn">
+<span></span>
+<span></span>
+<span></span>
+</button>
+<div class="nav-links" id="navLinks">
+<a href="#beranda">Beranda</a>
+<a href="#profil">Profil</a>
+<a href="#layanan">Layanan</a>
+<a href="#pembangunan">Pembangunan</a>
+<a href="#berita">Berita</a>
+<a href="#galeri">Galeri</a>
+<a href="#kontak">Kontak</a>
+<a href="#" id="darkMode">
+<i class="fas fa-moon"></i>
+</a>
+</div>
+</div>
+</div>
+</header>
+<section class="hero" id="beranda">
+<div class="hero-content">
+<h1>Selamat Datang di Desa Karangsari</h1>
+<p>Desa Digital, Transparan, Maju dan Modern</p>
+<div class="hero-buttons">
+<a href="#profil" class="btn">Profil Desa</a>
+<a href="#layanan" class="btn btn-secondary">Layanan Online</a>
+</div>
+</div>
+</section>
+
+<!-- PROFIL DESA -->
+<section id="profil" style="padding:100px 0;" class="reveal">
+<div class="container">
+<h2 class="section-title">Profil Desa Karangsari</h2>
+<div class="card">
+<h3 style="margin-bottom:20px;">Tentang Desa Karangsari</h3>
+<p style="line-height:2;">
+Desa Karangsari merupakan salah satu desa yang berada di Kecamatan Kembaran, Kabupaten Banyumas. Desa ini memiliki potensi besar pada sektor pertanian, UMKM, peternakan, dan pariwisata lokal. Pemerintah Desa Karangsari berkomitmen untuk mewujudkan tata kelola pemerintahan yang transparan, akuntabel, serta berorientasi pada pelayanan masyarakat melalui transformasi desa digital.
+</p>
+</div>
+</div>
+</section>
+
+<!-- VISI MISI -->
+<section style="padding:100px 0;" class="reveal">
+<div class="container">
+<h2 class="section-title">Visi & Misi</h2>
+<div style="display:grid; grid-template-columns:repeat(auto-fit,minmax(350px,1fr)); gap:30px;">
+<div class="card">
+<h3 style="color:#0d6efd; margin-bottom:20px;">Visi</h3>
+<p style="line-height:2;">'Mewujudkan Desa Karangsari yang Maju, Mandiri, Sejahtera, Transparan dan Berbasis Teknologi.'</p>
+</div>
+<div class="card">
+<h3 style="color:#198754; margin-bottom:20px;">Misi</h3>
+<ul style="line-height:2; padding-left:20px;">
+<li>Meningkatkan kualitas pelayanan publik.</li>
+<li>Mendorong pertumbuhan ekonomi masyarakat.</li>
+<li>Meningkatkan pembangunan infrastruktur desa.</li>
+<li>Mewujudkan tata kelola pemerintahan yang transparan.</li>
+<li>Mengembangkan potensi UMKM and wisata desa.</li>
+</ul>
+</div>
+</div>
+</div>
+</section>
+
+<!-- SAMBUTAN KEPALA DESA -->
+<section style="padding:100px 0;" class="reveal">
+<div class="container">
+<h2 class="section-title">Sambutan Kepala Desa</h2>
+<div class="card">
+<div style="display:flex; gap:30px; flex-wrap:wrap; align-items:center;">
+<img src="https://images.unsplash.com/photo-1560250097-0b93528c311a?auto=format&fit=crop&w=400&q=80" style="width:250px; height:300px; object-fit:cover; border-radius:20px; transition: transform 0.5s var(--cubic);" class="avatar-boss">
+<div style="flex:1;">
+<h3 style="margin-bottom:15px;">Kepala Desa Karangsari</h3>
+<p style="line-height:2;">
+Selamat datang di Website Resmi Desa Karangsari. Website ini merupakan sarana informasi publik yang menyediakan berbagai informasi desa mulai dari profil, pelayanan masyarakat, pembangunan desa, hingga berita dan kegiatan desa. Kami berharap website ini dapat menjadi media komunikasi yang efektif antara pemerintah desa dan masyarakat.
+</p>
+</div>
+</div>
+</div>
+</div>
+</section>
+<style>.avatar-boss:hover { transform: scale(1.04) rotate(1deg); }</style>
+
+<!-- STATISTIK DESA -->
+<section class="stats reveal">
+<div class="container">
+<h2 class="section-title">Statistik Desa</h2>
+<div class="stats-grid">
+<div class="stat-box"><h2 class="counter" data-target="4520">0</h2><p>Jumlah Penduduk</p></div>
+<div class="stat-box"><h2 class="counter" data-target="1245">0</h2><p>Kepala Keluarga</p></div>
+<div class="stat-box"><h2 class="counter" data-target="15">0</h2><p>RT</p></div>
+<div class="stat-box"><h2 class="counter" data-target="6">0</h2><p>RW</p></div>
+</div>
+</div>
+</section>
+
+<!-- STRUKTUR ORGANISASI -->
+<section style="padding:100px 0;" class="reveal">
+<div class="container">
+<h2 class="section-title">Struktur Organisasi</h2>
+<div style="display:grid; grid-template-columns:repeat(auto-fit,minmax(250px,1fr)); gap:25px;">
+<div class="card item-member" style="text-align:center;">
+<img src="https://randomuser.me/api/portraits/men/1.jpg" style="width:120px; height:120px; border-radius:50%; object-fit:cover; margin-bottom:15px;">
+<h3>Budi Santoso</h3><p style="color:#64748b; margin-top:5px;">Kepala Desa</p>
+</div>
+<div class="card item-member" style="text-align:center;">
+<img src="https://randomuser.me/api/portraits/women/2.jpg" style="width:120px; height:120px; border-radius:50%; object-fit:cover; margin-bottom:15px;">
+<h3>Siti Aminah</h3><p style="color:#64748b; margin-top:5px;">Sekretaris Desa</p>
+</div>
+<div class="card item-member" style="text-align:center;">
+<img src="https://randomuser.me/api/portraits/men/3.jpg" style="width:120px; height:120px; border-radius:50%; object-fit:cover; margin-bottom:15px;">
+<h3>Ahmad Fauzi</h3><p style="color:#64748b; margin-top:5px;">Kaur Keuangan</p>
+</div>
+<div class="card item-member" style="text-align:center;">
+<img src="https://randomuser.me/api/portraits/women/4.jpg" style="width:120px; height:120px; border-radius:50%; object-fit:cover; margin-bottom:15px;">
+<h3>Nur Aisyah</h3><p style="color:#64748b; margin-top:5px;">Kasi Pelayanan</p>
+</div>
+</div>
+</div>
+</section>
+<style>
+.item-member img { transition: transform 0.4s var(--cubic); }
+.item-member:hover img { transform: scale(1.1) translateY(-4px); }
+body.dark .item-member p { color: #94a3b8 !important; }
+</style>
+
+<!-- LAYANAN DESA -->
+<section id="layanan" style="padding:100px 0;" class="reveal">
+<div class="container">
+<h2 class="section-title">Layanan Desa</h2>
+<div style="display:grid; grid-template-columns:repeat(auto-fit,minmax(250px,1fr)); gap:25px; margin-bottom:50px;">
+<div class="card service-card" style="text-align:center;">
+<i class="fas fa-id-card animate-icon" style="font-size:45px;color:#0d6efd;display:inline-block;transition:0.3s;"></i>
+<h3 style="margin-top:20px;">Pengantar KTP</h3><p style="margin-top:10px; font-size:14px; color:#64748b;">Pengajuan surat pengantar pembuatan KTP.</p>
+</div>
+<div class="card service-card" style="text-align:center;">
+<i class="fas fa-users animate-icon" style="font-size:45px;color:#198754;display:inline-block;transition:0.3s;"></i>
+<h3 style="margin-top:20px;">Pengantar KK</h3><p style="margin-top:10px; font-size:14px; color:#64748b;">Pengajuan pembuatan atau perubahan KK.</p>
+</div>
+<div class="card service-card" style="text-align:center;">
+<i class="fas fa-home animate-icon" style="font-size:45px;color:#ff9800;display:inline-block;transition:0.3s;"></i>
+<h3 style="margin-top:20px;">Surat Domisili</h3><p style="margin-top:10px; font-size:14px; color:#64748b;">Surat keterangan tempat tinggal.</p>
+</div>
+<div class="card service-card" style="text-align:center;">
+<i class="fas fa-store animate-icon" style="font-size:45px;color:#dc3545;display:inline-block;transition:0.3s;"></i>
+<h3 style="margin-top:20px;">Surat Usaha</h3><p style="margin-top:10px; font-size:14px; color:#64748b;">Keterangan usaha untuk UMKM.</p>
+</div>
+</div>
+</div>
+</section>
+<style>
+.service-card:hover .animate-icon { transform: scale(1.15) translateY(-3px); }
+body.dark .service-card p { color: #94a3b8; }
+</style>
+
+<!-- FORM LAYANAN -->
+<section style="padding:100px 0;" class="reveal">
+<div class="container">
+<h2 class="section-title">Pengajuan Layanan Online</h2>
+<div class="card">
+<form id="layananForm">
+<div style="display:grid; grid-template-columns:repeat(auto-fit,minmax(300px,1fr)); gap:20px;">
+<input type="text" id="nama" placeholder="Nama Lengkap" required style="padding:15px;border:1px solid #e2e8f0;border-radius:12px;outline:none;transition:0.3s;background:transparent;color:inherit;" class="input-smooth">
+<input type="text" id="nik" placeholder="NIK" required style="padding:15px;border:1px solid #e2e8f0;border-radius:12px;outline:none;transition:0.3s;background:transparent;color:inherit;" class="input-smooth">
+</div>
+<br>
+<select id="jenisLayanan" required style="width:100%; padding:15px; border:1px solid #e2e8f0; border-radius:12px; outline:none; transition:0.3s; background:transparent; color:inherit;" class="input-smooth">
+<option value="" style="color:#333;">Pilih Jenis Layanan</option>
+<option style="color:#333;">Surat Pengantar KTP</option>
+<option style="color:#333;">Surat Pengantar KK</option>
+<option style="color:#333;">Surat Domisili</option>
+<option style="color:#333;">Surat Keterangan Usaha</option>
+<option style="color:#333;">Surat Keterangan Tidak Mampu</option>
+</select>
+<br><br>
+<textarea id="keterangan" rows="5" placeholder="Keterangan Tambahan" style="width:100%; padding:15px; border:1px solid #e2e8f0; border-radius:12px; outline:none; transition:0.3s; background:transparent; color:inherit;" class="input-smooth"></textarea>
+<br>
+<button type="submit" class="btn">Kirim Pengajuan</button>
+</form>
+<div id="hasilPengajuan" style="margin-top:20px;"></div>
+</div>
+</div>
+</section>
+<style>
+body.dark .input-smooth { border-color: #334155; }
+.input-smooth:focus { border-color: var(--primary) !important; box-shadow: 0 0 0 4px rgba(13, 110, 253, 0.15); }
+</style>
+
+<!-- PENGADUAN MASYARAKAT -->
+<section style="padding:100px 0;" class="reveal">
+<div class="container">
+<h2 class="section-title">Pengaduan Masyarakat</h2>
+<div class="card">
+<form id="aduanForm">
+<input type="text" id="pelapor" placeholder="Nama Pelapor" required style="width:100%; padding:15px; border:1px solid #e2e8f0; border-radius:12px; margin-bottom:15px; outline:none; transition:0.3s; background:transparent; color:inherit;" class="input-smooth">
+<textarea id="isiAduan" rows="6" placeholder="Tuliskan pengaduan Anda..." required style="width:100%; padding:15px; border:1px solid #e2e8f0; border-radius:12px; outline:none; transition:0.3s; background:transparent; color:inherit;" class="input-smooth"></textarea>
+<br><br>
+<button type="submit" class="btn">Kirim Pengaduan</button>
+</form>
+<div id="hasilAduan" style="margin-top:20px;"></div>
+</div>
+</div>
+</section>
+
+<!-- DOWNLOAD DOKUMEN -->
+<section style="padding:100px 0;" class="reveal">
+<div class="container">
+<h2 class="section-title">Download Dokumen</h2>
+<div style="display:grid; grid-template-columns:repeat(auto-fit,minmax(280px,1fr)); gap:25px;">
+<div class="card">
+<h3>Format Surat Domisili</h3><p style="margin: 10px 0 20px 0; font-size:14px; color:#64748b;">Template surat domisili resmi.</p>
+<a href="#" class="btn">Download</a>
+</div>
+<div class="card">
+<h3>Format Surat Usaha</h3><p style="margin: 10px 0 20px 0; font-size:14px; color:#64748b;">Template surat keterangan usaha.</p>
+<a href="#" class="btn">Download</a>
+</div>
+<div class="card">
+<h3>Formulir Bantuan Sosial</h3><p style="margin: 10px 0 20px 0; font-size:14px; color:#64748b;">Dokumen pengajuan bantuan sosial.</p>
+<a href="#" class="btn">Download</a>
+</div>
+</div>
+</div>
+</section>
+<style>body.dark .card p { color: #94a3b8; }</style>
+
+<!-- PEMBANGUNAN DESA -->
+<section id="pembangunan" style="padding:100px 0;" class="reveal">
+<div class="container">
+<h2 class="section-title">Pembangunan Desa</h2>
+<div style="display:grid; grid-template-columns:repeat(auto-fit,minmax(350px,1fr)); gap:30px;">
+<!-- PROYEK 1 -->
+<div class="card project-card">
+<div style="overflow:hidden; border-radius:15px;">
+<img src="https://images.unsplash.com/photo-1504307651254-35680f356df?auto=format&fit=crop&w=1000&q=80" style="width:100%; height:250px; object-fit:cover; transition: 0.5s var(--cubic);" class="zoom-img">
+</div>
+<h3 style="margin-top:20px;">Pembangunan Jalan Desa</h3>
+<p style="margin:15px 0; font-size:15px;">Anggaran: <b style="color:var(--primary);">Rp 250.000.000</b></p>
+<div style="background:#e2e8f0; height:10px; border-radius:20px; overflow:hidden;">
+<div class="progress-fill" data-progress="85" style="width:0%; height:100%; background:#198754; transition: width 1.5s cubic-bezier(0.1, 1, 0.1, 1);"></div>
+</div>
+<p style="margin-top:10px; font-size:14px; color:#64748b;">Progress 85%</p>
+</div>
+<!-- PROYEK 2 -->
+<div class="card project-card">
+<div style="overflow:hidden; border-radius:15px;">
+<img src="https://images.unsplash.com/photo-1486406146926-c627a92ad1ab?auto=format&fit=crop&w=1000&q=80" style="width:100%; height:250px; object-fit:cover; transition: 0.5s var(--cubic);" class="zoom-img">
+</div>
+<h3 style="margin-top:20px;">Renovasi Balai Desa</h3>
+<p style="margin:15px 0; font-size:15px;">Anggaran: <b style="color:var(--primary);">Rp 180.000.000</b></p>
+<div style="background:#e2e8f0; height:10px; border-radius:20px; overflow:hidden;">
+<div class="progress-fill" data-progress="65" style="width:0%; height:100%; background:#0d6efd; transition: width 1.5s cubic-bezier(0.1, 1, 0.1, 1);"></div>
+</div>
+<p style="margin-top:10px; font-size:14px; color:#64748b;">Progress 65%</p>
+</div>
+<!-- PROYEK 3 -->
+<div class="card project-card">
+<div style="overflow:hidden; border-radius:15px;">
+<img src="https://images.unsplash.com/photo-1517048676732-d65bc937f952?auto=format&fit=crop&w=1000&q=80" style="width:100%; height:250px; object-fit:cover; transition: 0.5s var(--cubic);" class="zoom-img">
+</div>
+<h3 style="margin-top:20px;">Pembangunan Posyandu</h3>
+<p style="margin:15px 0; font-size:15px;">Anggaran: <b style="color:var(--primary);">Rp 95.000.000</b></p>
+<div style="background:#e2e8f0; height:10px; border-radius:20px; overflow:hidden;">
+<div class="progress-fill" data-progress="100" style="width:0%; height:100%; background:#ff9800; transition: width 1.5s cubic-bezier(0.1, 1, 0.1, 1);"></div>
+</div>
+<p style="margin-top:10px; font-size:14px; color:#64748b;">Progress 100%</p>
+</div>
+</div>
+</div>
+</section>
+<style>
+.project-card:hover .zoom-img { transform: scale(1.05); }
+body.dark .project-card style { background: #334155; }
+body.dark .project-card p { color: #94a3b8; }
+</style>
+
+<!-- APBDES -->
+<section style="padding:100px 0;" class="reveal">
+<div class="container">
+<h2 class="section-title">APBDes 2026</h2>
+<div class="card" style="overflow-x: auto; padding: 20px;">
+<table style="width:100%; border-collapse:collapse; text-align:left; min-width: 500px;">
+<tr style="background:#0d6efd; color:white;">
+<th style="padding:18px 15px; border-radius: 12px 0 0 12px;">Uraian</th>
+<th style="padding:18px 15px; border-radius: 0 12px 12px 0;">Nominal</th>
+</tr>
+<tr class="table-row-smooth"><td style="padding:18px 15px;">Pendapatan Desa</td><td style="padding:18px 15px; font-weight:600;">Rp 2.500.000.000</td></tr>
+<tr class="table-row-smooth"><td style="padding:18px 15px;">Dana Desa</td><td style="padding:18px 15px; font-weight:600;">Rp 1.200.000.000</td></tr>
+<tr class="table-row-smooth"><td style="padding:18px 15px;">Alokasi Dana Desa</td><td style="padding:18px 15px; font-weight:600;">Rp 800.000.000</td></tr>
+<tr class="table-row-smooth"><td style="padding:18px 15px;">Belanja Desa</td><td style="padding:18px 15px; font-weight:600;">Rp 2.100.000.000</td></tr>
+</table>
+</div>
+</div>
+</section>
+<style>
+.table-row-smooth { transition: background 0.2s var(--cubic); border-bottom: 1px solid rgba(0,0,0,0.04); }
+body.dark .table-row-smooth { border-bottom: 1px solid rgba(255,255,255,0.04); }
+.table-row-smooth:hover { background: rgba(13, 110, 253, 0.04); }
+</style>
+
+<!-- PROGRAM KERJA -->
+<section style="padding:100px 0;" class="reveal">
+<div class="container">
+<h2 class="section-title">Program Kerja Desa</h2>
+<div style="display:grid; grid-template-columns:repeat(auto-fit,minmax(280px,1fr)); gap:25px;">
+<div class="card">
+<h3 style="color:var(--primary); margin-bottom:15px;">Bidang Infrastruktur</h3>
+<ul style="padding-left:20px; line-height:2; font-size:15px;">
+<li>Pembangunan Jalan</li><li>Penerangan Jalan Umum</li><li>Drainase Lingkungan</li>
+</ul>
+</div>
+<div class="card">
+<h3 style="color:var(--primary); margin-bottom:15px;">Bidang Kesehatan</h3>
+<ul style="padding-left:20px; line-height:2; font-size:15px;">
+<li>Posyandu Balita</li><li>Pemeriksaan Gratis</li><li>Program Gizi Desa</li>
+</ul>
+</div>
+<div class="card">
+<h3 style="color:var(--primary); margin-bottom:15px;">Bidang Pendidikan</h3>
+<ul style="padding-left:20px; line-height:2; font-size:15px;">
+<li>Beasiswa Siswa</li><li>Pelatihan Komputer</li><li>Perpustakaan Desa</li>
+</ul>
+</div>
+<div class="card">
+<h3 style="color:var(--primary); margin-bottom:15px;">Bidang Ekonomi</h3>
+<ul style="padding-left:20px; line-height:2; font-size:15px;">
+<li>Pembinaan UMKM</li><li>Pasar Desa</li><li>Pelatihan Wirausaha</li>
+</ul>
+</div>
+</div>
+</div>
+</section>
+
+<!-- BERITA DESA -->
+<section id="berita" style="padding:100px 0;" class="reveal">
+<div class="container">
+<h2 class="section-title">Berita Desa</h2>
+<div style="display:grid; grid-template-columns:repeat(auto-fit,minmax(320px,1fr)); gap:30px;">
+<div class="card news-card">
+<div style="overflow:hidden; border-radius:15px;">
+<img src="https://images.unsplash.com/photo-1519389950473-47ba0277781c?auto=format&fit=crop&w=1000&q=80" style="width:100%; height:220px; object-fit:cover; transition: 0.5s var(--cubic);" class="zoom-img">
+</div>
+<h3 style="margin-top:20px;">Musyawarah Desa 2026</h3>
+<p style="margin:15px 0; font-size:14px; color:#64748b; line-height:1.6;">Pemerintah Desa Karangsari mengadakan musyawarah perencanaan pembangunan tahun 2026.</p>
+<button class="btn" onclick="openModal('Musyawarah Desa 2026', 'Musyawarah desa membahas pembangunan infrastruktur, kesehatan, pendidikan, dan penguatan ekonomi masyarakat.')">Baca Selengkapnya</button>
+</div>
+<div class="card news-card">
+<div style="overflow:hidden; border-radius:15px;">
+<img src="https://images.unsplash.com/photo-1522202176988-66273c2fd55f?auto=format&fit=crop&w=1000&q=80" style="width:100%; height:220px; object-fit:cover; transition: 0.5s var(--cubic);" class="zoom-img">
+</div>
+<h3 style="margin-top:20px;">Pelatihan UMKM Desa</h3>
+<p style="margin:15px 0; font-size:14px; color:#64748b; line-height:1.6;">Pelatihan digital marketing untuk pelaku UMKM tingkat desa.</p>
+<button class="btn" onclick="openModal('Pelatihan UMKM Desa', 'Pelatihan bertujuan meningkatkan pemasaran produk UMKM melalui platform digital.')">Baca Selengkapnya</button>
+</div>
+<div class="card news-card">
+<div style="overflow:hidden; border-radius:15px;">
+<img src="https://images.unsplash.com/photo-1509099836639-18ba1795216d?auto=format&fit=crop&w=1000&q=80" style="width:100%; height:220px; object-fit:cover; transition: 0.5s var(--cubic);" class="zoom-img">
+</div>
+<h3 style="margin-top:20px;">Kerja Bakti Desa</h3>
+<p style="margin:15px 0; font-size:14px; color:#64748b; line-height:1.6;">Kegiatan gotong royong warga masyarakat Karangsari secara serentak.</p>
+<button class="btn" onclick="openModal('Kerja Bakti Desa', 'Warga bersama pemerintah desa melaksanakan kerja bakti membersihkan lingkungan.')">Baca Selengkapnya</button>
+</div>
+</div>
+</div>
+</section>
+<style>.news-card:hover .zoom-img { transform: scale(1.05); } body.dark .news-card p { color: #94a3b8; }</style>
+
+<!-- GALERI FOTO -->
+<section id="galeri" style="padding:100px 0;" class="reveal">
+<div class="container">
+<h2 class="section-title">Galeri Desa</h2>
+<div class="gallery-grid">
+<img src="https://images.unsplash.com/photo-1506744038136-46273834b3fb?auto=format&fit=crop&w=1000&q=80" class="gallery-img" alt="Galeri">
+<img src="https://images.unsplash.com/photo-1500530855697-b586d89ba3ee?auto=format&fit=crop&w=1000&q=80" class="gallery-img" alt="Galeri">
+<img src="https://images.unsplash.com/photo-1494526585095-c41746248156?auto=format&fit=crop&w=1000&q=80" class="gallery-img" alt="Galeri">
+<img src="https://images.unsplash.com/photo-1469474968028-56623f02e42e?auto=format&fit=crop&w=1000&q=80" class="gallery-img" alt="Galeri">
+<img src="https://images.unsplash.com/photo-1470770903676-69b98201ea1c?auto=format&fit=crop&w=1000&q=80" class="gallery-img" alt="Galeri">
+<img src="https://images.unsplash.com/photo-1501785888041-af3ef285b470?auto=format&fit=crop&w=1000&q=80" class="gallery-img" alt="Galeri">
+</div>
+</div>
+</section>
+<style>
+.gallery-grid{ display:grid; grid-template-columns:repeat(auto-fit,minmax(300px,1fr)); gap:20px; }
+.gallery-img{ width:100%; height:250px; object-fit:cover; border-radius:18px; cursor:pointer; transition: 0.4s var(--cubic); box-shadow:var(--shadow); }
+.gallery-img:hover{ transform:translateY(-6px) scale(1.02); box-shadow:0 20px 30px rgba(13, 110, 253, 0.1); }
+</style>
+
+<!-- VIDEO PROFIL DESA -->
+<section style="padding:100px 0;" class="reveal">
+<div class="container">
+<h2 class="section-title">Video Profil Desa Karangsari</h2>
+<div class="card">
+<div class="video-container" style="position:relative; padding-bottom:56.25%; height:0; overflow:hidden; border-radius:18px;">
+<iframe src="https://www.youtube.com/embed/GPuxfVwVXDo" title="Video Profil Desa Karangsari" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen style="position:absolute; top:0; left:0; width:100%; height:100%; border:none;"></iframe>
+</div>
+<p style="margin-top:25px; text-align:center; line-height:1.8; font-size:15px; color:#64748b;">
+Video Profil Desa Karangsari yang menampilkan potensi desa, kegiatan masyarakat, pembangunan, serta berbagai program yang dijalankan oleh Pemerintah Desa Karangsari.
+</p>
+</div>
+</div>
+</section>
+
+<!-- AGENDA DESA -->
+<section style="padding:100px 0;" class="reveal">
+<div class="container">
+<h2 class="section-title">Agenda Desa</h2>
+<div style="display:grid; grid-template-columns:repeat(auto-fit,minmax(280px,1fr)); gap:25px;">
+<div class="card"><h3 style="color:var(--primary); margin-bottom:10px;">15 Januari 2026</h3><p>Musyawarah Desa Tahunan</p></div>
+<div class="card"><h3 style="color:var(--primary); margin-bottom:10px;">20 Februari 2026</h3><p>Pelatihan UMKM Digital</p></div>
+<div class="card"><h3 style="color:var(--primary); margin-bottom:10px;">10 Maret 2026</h3><p>Posyandu & Cek Kesehatan</p></div>
+<div class="card"><h3 style="color:var(--primary); margin-bottom:10px;">15 April 2026</h3><p>Kerja Bakti Bersama</p></div>
+</div>
+</div>
+</section>
+
+<!-- MODAL BERITA -->
+<div id="newsModal" style="display:none; position:fixed; top:0; left:0; width:100%; height:100%; background:rgba(15,23,42,.6); backdrop-filter:blur(8px); z-index:9999; opacity: 0;">
+<div class="modal-inner" style="background:var(--card-light); width:90%; max-width:650px; margin:100px auto; padding:35px; border-radius:24px; position:relative; box-shadow: 0 25px 50px -12px rgba(0,0,0,0.15);">
+<span onclick="closeModal()" style="position:absolute; right:25px; top:20px; font-size:28px; cursor:pointer; transition: transform 0.2s; display: inline-block; color:#64748b;" class="close-modal-btn">×</span>
+<h2 id="modalTitle" style="padding-right: 20px;"></h2>
+<p id="modalContent" style="margin-top:20px; line-height:2; color:#64748b;"></p>
+</div>
+</div>
+<style>
+.close-modal-btn:hover { transform: scale(1.1) rotate(90deg); color: var(--dark) !important; }
+body.dark .modal-inner { background: var(--card-dark) !important; }
+body.dark #modalContent { color: #cbd5e1; }
+</style>
+
+<!-- KONTAK DESA -->
+<section id="kontak" style="padding:100px 0;" class="reveal">
+<div class="container">
+<h2 class="section-title">Hubungi Kami</h2>
+<div style="display:grid; grid-template-columns:repeat(auto-fit,minmax(350px,1fr)); gap:30px;">
+<div class="card">
+<h3 style="margin-bottom:20px;">Informasi Kontak</h3>
+<p style="margin-bottom:15px;">📍 Desa Karangsari, Kecamatan Kembaran, Kabupaten Banyumas</p>
+<p style="margin-bottom:15px;">📞 0812-3456-7890</p>
+<p style="margin-bottom:15px;">✉ karangsari@gmail.com</p>
+<p>🕒 Senin - Jumat<br><span style="font-size:14px; color:#64748b;">08.00 - 16.00 WIB</span></p>
+</div>
+<div class="card" style="padding:10px;">
+<iframe src="https://www.google.com/maps?q=Banyumas&output=embed" width="100%" height="350" style="border:none; border-radius:18px;" loading="lazy"></iframe>
+</div>
+</div>
+</div>
+</section>
+
+<!-- FOOTER -->
+<footer style="background:#0f172a; color:#94a3b8; padding:70px 0; border-top:1px solid rgba(255,255,255,0.05);">
+<div class="container">
+<div style="display:grid; grid-template-columns:repeat(auto-fit,minmax(250px,1fr)); gap:40px;">
+<div>
+<h3 style="margin-bottom:20px; color:white;">Desa Karangsari</h3>
+<p style="line-height:1.8; font-size:14px;">Website resmi Desa Karangsari sebagai media informasi dan transparansi pelayanan masyarakat.</p>
+</div>
+<div>
+<h3 style="margin-bottom:20px; color:white;">Menu Cepat</h3>
+<p style="margin-bottom:10px;"><a href="#profil" style="color:inherit; text-decoration:none;">Profil Desa</a></p>
+<p style="margin-bottom:10px;"><a href="#layanan" style="color:inherit; text-decoration:none;">Layanan</a></p>
+<p style="margin-bottom:10px;"><a href="#pembangunan" style="color:inherit; text-decoration:none;">Pembangunan</a></p>
+<p style="margin-bottom:10px;"><a href="#berita" style="color:inherit; text-decoration:none;">Berita</a></p>
+</div>
+<div>
+<h3 style="margin-bottom:20px; color:white;">Media Sosial</h3>
+<p style="margin-bottom:10px;"><i class="fab fa-facebook" style="margin-right:10px;"></i> Facebook Desa</p>
+<p style="margin-bottom:10px;"><i class="fab fa-instagram" style="margin-right:10px;"></i> Instagram Desa</p>
+<p style="margin-bottom:10px;"><i class="fab fa-youtube" style="margin-right:10px;"></i> YouTube Desa</p>
+</div>
+</div>
+<hr style="margin:40px 0; border:none; border-top:1px solid rgba(255,255,255,0.1);">
+<div style="text-align:center; font-size:14px;">© 2026 Desa Karangsari. All Rights Reserved.</div>
+</div>
+</footer>
+
+<!-- WHATSAPP FLOATING -->
+<a href="https://wa.me/6281234567890" target="_blank" style="position:fixed; right:25px; bottom:25px; width:60px; height:60px; background:#25D366; color:white; display:flex; justify-content:center; align-items:center; border-radius:50%; font-size:26px; text-decoration:none; z-index:999; animation: pulse 2.5s infinite var(--cubic); box-shadow: 0 8px 24px rgba(37, 211, 102, 0.3);"><i class="fab fa-whatsapp"></i></a>
+
+<!-- BACK TO TOP -->
+<button id="topBtn" style="position:fixed; left:25px; bottom:25px; width:50px; height:50px; border:none; border-radius:50%; background:#0d6efd; color:white; font-size:18px; cursor:pointer; box-shadow:0 8px 20px rgba(13, 110, 253, 0.2); z-index:999; transition: transform 0.4s var(--cubic), background 0.3s, opacity 0.3s; opacity: 0; pointer-events: none;">↑</button>
+
+<!-- JAVASCRIPT -->
+<script>
+/* DARK MODE CONTROLLER */
+const darkModeBtn = document.getElementById("darkMode");
+darkModeBtn.addEventListener("click", function(e){
+e.preventDefault();
+document.body.classList.toggle("dark");
+const icon = this.querySelector("i");
+if(document.body.classList.contains("dark")) {
+icon.className = "fas fa-sun";
+} else {
+icon.className = "fas fa-moon";
+}
+});
+
+/* OPTIMASI & FITUR BARU: MOBILE NAVBAR */
+const mobileMenuBtn = document.getElementById("mobileMenuBtn");
+const navLinks = document.getElementById("navLinks");
+mobileMenuBtn.addEventListener("click", () => {
+mobileMenuBtn.classList.toggle("open");
+navLinks.classList.toggle("open");
+});
+// Menutup menu otomatis jika link diklik
+document.querySelectorAll(".nav-links a").forEach(link => {
+link.addEventListener("click", () => {
+mobileMenuBtn.classList.remove("open");
+navLinks.classList.remove("open");
+});
+});
+
+/* COUNTER ANIMATION WITH INTERSECTION OBSERVER */
+const counters = document.querySelectorAll(".counter");
+const runCounter = (counter) => {
+const updateCounter = () => {
+const target = +counter.getAttribute("data-target");
+const count = +counter.innerText;
+const speed = 40; 
+const increment = target / speed;
+if(count < target){
+counter.innerText = Math.ceil(count + increment);
+setTimeout(updateCounter, 25);
+} else {
+counter.innerText = target;
+}
+};
+updateCounter();
+};
+const counterObserver = new IntersectionObserver((entries, observer) => {
+entries.forEach(entry => {
+if(entry.isIntersecting) {
+runCounter(entry.target);
+observer.unobserve(entry.target);
+}
+});
+}, { threshold: 0.5 });
+counters.forEach(counter => counterObserver.observe(counter));
+
+/* PROGRESS BAR ANIMATION WITH OBSERVER */
+const progressBars = document.querySelectorAll(".progress-fill");
+const progressBarObserver = new IntersectionObserver((entries) => {
+entries.forEach(entry => {
+if(entry.isIntersecting) {
+let progress = entry.target.getAttribute("data-progress");
+entry.target.style.width = progress + "%";
+}
+});
+}, { threshold: 0.2 });
+progressBars.forEach(bar => progressBarObserver.observe(bar));
+
+/* OPTIMASI VALIDASI FORM LAYANAN */
+document.getElementById("layananForm").addEventListener("submit",function(e){
+e.preventDefault();
+let nama = document.getElementById("nama").value;
+let layanan = document.getElementById("jenisLayanan").value;
+document.getElementById("hasilPengajuan").innerHTML = `
+<div style="padding:15px; background:#d1e7dd; color:#0f5132; border-radius:12px; margin-top:15px; font-size:14px;">
+✅ Pengajuan atas nama <b>${nama}</b> untuk layanan <b>${layanan}</b> berhasil dikirim ke sistem desa.
+</div>`;
+this.reset();
+});
+
+/* FORM ADUAN */
+document.getElementById("aduanForm").addEventListener("submit",function(e){
+e.preventDefault();
+document.getElementById("hasilAduan").innerHTML = `
+<div style="padding:15px; background:#cff4fc; color:#055160; border-radius:12px; margin-top:15px; font-size:14px;">
+✅ Pengaduan masyarakat berhasil dikirim. Terima kasih atas laporan Anda.
+</div>`;
+this.reset();
+});
+
+/* MODAL BERITA WITH ANIMATION */
+function openModal(title, content){
+const modal = document.getElementById("newsModal");
+modal.style.display = "block";
+setTimeout(() => {
+modal.style.opacity = "1";
+modal.classList.add("show");
+}, 20);
+document.getElementById("modalTitle").innerText = title;
+document.getElementById("modalContent").innerText = content;
+}
+function closeModal(){
+const modal = document.getElementById("newsModal");
+modal.style.opacity = "0";
+modal.classList.remove("show");
+setTimeout(() => {
+modal.style.display = "none";
+}, 400);
+}
+
+/* BACK TO TOP & OPTIMASI SHOW/HIDE */
+const topBtn = document.getElementById("topBtn");
+window.addEventListener("scroll", () => {
+if(window.scrollY > 400) {
+topBtn.style.opacity = "1";
+topBtn.style.pointerEvents = "auto";
+} else {
+topBtn.style.opacity = "0";
+topBtn.style.pointerEvents = "none";
+}
+});
+topBtn.addEventListener("click",()=>{
+window.scrollTo({ top:0, behavior:'smooth' });
+});
+topBtn.addEventListener("mouseenter", function() { this.style.transform = "scale(1.1) translateY(-3px)"; });
+topBtn.addEventListener("mouseleave", function() { this.style.transform = "scale(1) translateY(0)"; });
+
+/* SCROLL REVEAL SCRIPT */
+const revealElements = document.querySelectorAll(".reveal");
+const observer = new IntersectionObserver((entries) => {
+entries.forEach(entry => {
+if(entry.isIntersecting) {
+entry.target.classList.add("active");
+}
+});
+}, { threshold: 0.05 });
+revealElements.forEach(el => observer.observe(el));
+</script>
+</body>
+</html>
